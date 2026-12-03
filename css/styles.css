@@ -750,7 +750,7 @@ footer { border-top: 4px solid var(--accent); }
 @media (max-width: 560px) { .hero .inner { padding-bottom: 140px; } }
 
 /* Home intro spans the same width as the contents list */
-.home .home-intro { max-width: 65ch; margin: 0; }
+.home .home-intro { max-width: none; margin: 0; }
 
 /* ---------- Module 3 components ---------- */
 .step-h { font-size: 1.2rem; margin: 0 0 10px; display: flex; align-items: center; }
