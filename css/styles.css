@@ -1977,3 +1977,9 @@ body:has(.review-banner) main::before { content: ""; position: fixed; inset: 0; 
   .voices-more a { display: inline-block; font-size: .98rem; padding: 9px 16px 7px; }
   .voices-more svg { vertical-align: -.12em; margin-left: 4px; }
 }
+
+/* Discreet Instructor Guide link in the top bar */
+.bar-btn.instr-btn { font-weight: 600; font-size: .8rem; opacity: .72; margin-left: 4px; padding-left: 12px; border-left: 1px solid rgba(255,255,255,.25); border-radius: 0 999px 999px 0; }
+.bar-btn.instr-btn:hover, .bar-btn.instr-btn:focus-visible { opacity: 1; }
+.bar-btn.instr-btn svg { width: 15px; height: 15px; }
+@media (max-width: 760px) { .bar-btn.instr-btn { padding-left: 8px; } }

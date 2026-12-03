@@ -502,6 +502,7 @@ def bookbar(depth, where):
 {isearch.bar_link(up) if where not in ('Instructor Guide', 'Search') else ''}      <a class="bar-btn" href="{up}index.html">{ICON['home']}<span class="bar-lbl">Home</span></a>
       <a class="bar-btn" href="{up}chapters/help/index.html">{ICON['help']}<span class="bar-lbl">How to use</span></a>
       <a class="contents-btn" href="{up}index.html#contents">{ICON['menu']}<span><span class="long">Book </span>Contents</span></a>
+{'' if where == 'Instructor Guide' else f'      <a class="bar-btn instr-btn" href="{up}chapters/instructor/index.html" title="Instructor Guide (access code)">{LOCK_SVG_SHUT}<span class="bar-lbl">Instructors</span></a>'}
     </nav>
   </div>
 </header>
