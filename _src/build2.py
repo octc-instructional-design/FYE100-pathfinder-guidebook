@@ -1517,6 +1517,7 @@ def build_home():
   <p class="ondeck-band" id="ondeck" hidden></p>
   <p class="home-intro">This guidebook holds the readings for FYE 100. Your course in Blackboard tells you what's due and when. This is where you read, think, and get ready. New to the book? Read <a href="chapters/help/before-you-start.html">Before You Start</a>, a few notes from last semester's students, then <a href="chapters/help/index.html">How to Use This Book</a>.</p>
 
+  <div class="voices-wrap">
   <section class="voices" aria-labelledby="voices-h">
     <h2 id="voices-h" class="voices-h">What last semester's students want you to know</h2>
     <ul class="voices-list">
@@ -1526,6 +1527,7 @@ def build_home():
     </ul>
     <p class="voices-more"><a href="chapters/help/before-you-start.html">Read more in Before You Start {TOK['next']}</a></p>
   </section>
+  </div>
 
   <section aria-labelledby="contents" class="gap-md">
     <div class="h2wrap"><h2 id="contents">Contents</h2></div>
