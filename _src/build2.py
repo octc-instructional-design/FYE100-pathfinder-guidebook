@@ -5,7 +5,7 @@ HERE = pathlib.Path(__file__).parent
 ROOT = HERE.resolve().parent   # the site root (this folder's parent)
 import hashlib
 # cache-buster: changes whenever styles.css or book.js changes, so browsers never keep stale styles
-V = hashlib.sha1((ROOT/'css/styles.css').read_bytes() + (ROOT/'js/book.js').read_bytes() + (ROOT/'js/ondeck.js').read_bytes() + (HERE/'schedule.json').read_bytes()).hexdigest()[:8]
+V = hashlib.sha1((ROOT/'css/styles.css').read_bytes() + (ROOT/'js/book.js').read_bytes() + (ROOT/'js/ondeck.js').read_bytes() + (ROOT/'js/tocmenu.js').read_bytes() + (HERE/'schedule.json').read_bytes()).hexdigest()[:8]
 BOOK = 'Pathfinder Guidebook'
 
 def svg(path, sw='2', extra='', cls='ic'):
@@ -480,10 +480,29 @@ def head(title, depth):
 <meta name="book-root" content="{up}">
 <script src="{up}js/term.js?v={V}" defer></script>
 <script src="{up}js/ondeck.js?v={V}" defer></script>
+<script src="{up}js/tocmenu.js?v={V}" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
 '''
+
+def toc_panel(up):
+    short = lambda t: t.split(' — ')[0]
+    mods = '\n'.join(f'        <li><a data-dir href="{up}chapters/ch{c["n"]:02d}/index.html"><span class="tm-n">{c["n"]}</span>{short(c["title"])}</a></li>' for c in CHAPTERS)
+    g = {x['slug']: x for x in GUIDES}
+    return f'''  <div class="toc-panel" id="toc-panel" hidden>
+    <nav aria-label="Book contents">
+      <ol class="tm-list">
+{mods}
+      </ol>
+      <ul class="tm-list tm-guides">
+        <li><a data-dir href="{up}chapters/start/index.html">{g['start']['label']}</a></li>
+        <li><a data-dir href="{up}chapters/merit/index.html">{g['merit']['label']}</a></li>
+        <li><a data-dir href="{up}chapters/printables/index.html">Printable Library</a></li>
+        <li><a class="tm-instr" data-dir href="{up}chapters/instructor/index.html">Instructor Guide {LOCK_SVG_SHUT}</a></li>
+      </ul>
+    </nav>
+  </div>'''
 
 def bookbar(depth, where):
     up = '../'*depth
@@ -501,9 +520,10 @@ def bookbar(depth, where):
     <nav class="bar-nav" aria-label="Book">
 {isearch.bar_link(up) if where not in ('Instructor Guide', 'Search') else ''}      <a class="bar-btn" href="{up}index.html">{ICON['home']}<span class="bar-lbl">Home</span></a>
       <a class="bar-btn" href="{up}chapters/help/index.html">{ICON['help']}<span class="bar-lbl">How to use</span></a>
-      <a class="contents-btn" href="{up}index.html#contents">{ICON['menu']}<span><span class="long">Book </span>Contents</span></a>
+      <a class="contents-btn" data-menu href="{up}index.html#contents">{ICON['menu']}<span><span class="long">Book </span>Contents</span></a>
     </nav>
   </div>
+{toc_panel(up)}
 </header>
 '''
 

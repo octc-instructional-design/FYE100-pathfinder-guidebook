@@ -1977,3 +1977,20 @@ body:has(.review-banner) main::before { content: ""; position: fixed; inset: 0; 
   .voices-more a { display: inline-block; font-size: .98rem; padding: 9px 16px 7px; }
   .voices-more svg { vertical-align: -.12em; margin-left: 4px; }
 }
+
+/* Book Contents dropdown */
+.bookbar { position: relative; z-index: 40; }
+.toc-panel { position: absolute; top: 100%; right: max(16px, calc((100% - 1320px) / 2 + 16px)); width: min(300px, calc(100% - 32px));
+  max-height: min(80vh, 600px); overflow-y: auto; margin-top: 6px; padding: 6px; background: #fff; color: var(--ink);
+  border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 14px 32px -12px rgba(1,29,65,.4); }
+.toc-panel .tm-list { list-style: none; margin: 0; padding: 0; }
+.toc-panel a { display: flex; align-items: baseline; gap: 8px; padding: 6px 10px; border-radius: 6px; color: var(--navy); text-decoration: none; font-weight: 600; font-size: .95rem; line-height: 1.3; }
+.toc-panel a:hover, .toc-panel a:focus-visible { background: var(--soft-blue); outline: none; }
+.toc-panel a:focus-visible { box-shadow: inset 0 0 0 2px var(--blue); }
+.toc-panel a.tm-here { background: var(--soft-gold); }
+.toc-panel .tm-n { flex: none; width: 1.4em; text-align: right; color: var(--muted); font-weight: 700; }
+.toc-panel .tm-guides { margin-top: 6px; padding-top: 6px; border-top: 1px solid var(--border); }
+.toc-panel .tm-instr { font-size: .8rem; font-weight: 600; color: var(--muted); align-items: center; gap: 5px; }
+.toc-panel .tm-instr svg { width: 12px; height: 12px; }
+.contents-btn[aria-expanded="true"] { background: rgba(255,255,255,.18); }
+@media (max-width: 600px) { .toc-panel { left: 8px; right: 8px; width: auto; } }
