@@ -1920,3 +1920,12 @@ body:has(.review-banner) main::before { content: ""; position: fixed; inset: 0; 
 .od-flag { display: inline-block; margin-left: 12px; font-size: .7rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--navy); background: var(--gold); border-radius: 4px; padding: 2px 8px; vertical-align: 1px; }
 .od-flag[hidden] { display: none; }
 @media print { .ondeck-band, .od-tag, .od-flag { display: none !important; } }
+
+/* Keep a little history of yourself (How to Use) */
+.keep-panel { display: grid; grid-template-columns: 44px 1fr; gap: 14px; align-items: start; margin: 6px 0 4px;
+  padding: 18px 20px; border-radius: var(--radius); background: var(--soft-gold); border: 1px solid #f0dca6; border-left: 6px solid var(--gold); }
+.keep-panel .keep-ico { width: 40px; height: 40px; color: var(--blue); }
+.keep-panel .keep-h { margin: 2px 0 8px; color: var(--navy); font-size: 1.15rem; }
+.keep-panel p { margin: 0 0 8px; }
+.keep-panel p:last-child { margin-bottom: 0; }
+@media (max-width: 520px) { .keep-panel { grid-template-columns: 1fr; } }
