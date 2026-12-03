@@ -487,25 +487,20 @@ def head(title, depth):
 '''
 
 def toc_panel(up):
-    mods = '\n'.join(f'        <li><a data-dir href="{up}chapters/ch{c["n"]:02d}/index.html"><span class="tm-n">{c["n"]}</span>{c["title"]}</a></li>' for c in CHAPTERS)
+    short = lambda t: t.split(' — ')[0]
+    mods = '\n'.join(f'        <li><a data-dir href="{up}chapters/ch{c["n"]:02d}/index.html"><span class="tm-n">{c["n"]}</span>{short(c["title"])}</a></li>' for c in CHAPTERS)
     g = {x['slug']: x for x in GUIDES}
     return f'''  <div class="toc-panel" id="toc-panel" hidden>
     <nav aria-label="Book contents">
-      <ul class="tm-list tm-start">
-        <li><a href="{up}chapters/help/before-you-start.html">Before You Start</a></li>
-        <li><a data-dir href="{up}chapters/help/index.html">How to Use This Book</a></li>
-      </ul>
-      <p class="tm-h">Modules</p>
-      <ol class="tm-list tm-mods">
+      <ol class="tm-list">
 {mods}
       </ol>
-      <p class="tm-h">Guides</p>
-      <ul class="tm-list">
+      <ul class="tm-list tm-guides">
         <li><a data-dir href="{up}chapters/start/index.html">{g['start']['label']}</a></li>
         <li><a data-dir href="{up}chapters/merit/index.html">{g['merit']['label']}</a></li>
         <li><a data-dir href="{up}chapters/printables/index.html">Printable Library</a></li>
+        <li><a class="tm-instr" data-dir href="{up}chapters/instructor/index.html">Instructor Guide {LOCK_SVG_SHUT}</a></li>
       </ul>
-      <a class="tm-instr" data-dir href="{up}chapters/instructor/index.html">{LOCK_SVG_SHUT}Instructor Guide</a>
     </nav>
   </div>'''
 
