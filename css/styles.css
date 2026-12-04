@@ -1994,3 +1994,12 @@ body:has(.review-banner) main::before { content: ""; position: fixed; inset: 0; 
 .toc-panel .tm-instr svg { width: 12px; height: 12px; }
 .contents-btn[aria-expanded="true"] { background: rgba(255,255,255,.18); }
 @media (max-width: 600px) { .toc-panel { left: 8px; right: 8px; width: auto; } }
+/* In development: a page that is live but still being worked out */
+body:has(.dev-banner) main { position: relative; }
+body:has(.dev-banner) main::before { content: ""; position: fixed; inset: 0; pointer-events: none; z-index: 5;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='440' height='260'%3E%3Ctext x='50%25' y='50%25' text-anchor='middle' dominant-baseline='middle' transform='rotate(-28 220 130)' font-family='Arial,Helvetica,sans-serif' font-size='34' font-weight='700' letter-spacing='4' fill='%238a5a00' fill-opacity='0.11'%3EIN DEVELOPMENT%3C/text%3E%3C/svg%3E");
+  background-repeat: repeat; }
+.dev-banner { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; border: 2px solid #b07a00; border-left-width: 6px; background: #fff6df; color: #4a3200; border-radius: 6px; padding: .75rem 1rem; }
+.dev-banner p { margin: 0; flex: 1 1 18rem; }
+.dev-tag { font-weight: 800; letter-spacing: .1em; text-transform: uppercase; font-size: .8rem; color: #fff; background: #8a5a00; border-radius: 4px; padding: .2rem .55rem; }
+@media print { body:has(.dev-banner) main::before { position: absolute; } }
