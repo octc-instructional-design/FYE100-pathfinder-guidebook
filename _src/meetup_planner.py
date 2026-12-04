@@ -57,13 +57,10 @@ def build():
     o.append('<p class="q">Who it\'s for</p>' + checks([
         ('For_all', 'Open to all FYE 100 students', 'Hosted in the FYE 100 Team and posted on the cross-course calendar'),
         ('For_section', 'My section only', 'Set up through Microsoft Education in my course')]))
-    o.append('<p class="q">Counts toward</p>' + checks([
-        ('Merit1', 'Merit #1', 'Due with Module 4'), ('Merit2', 'Merit #2', 'Due with Module 7'),
-        ('Merit3', 'Merit #3', 'Due with Module 10'), ('NoMerit', 'Not for Merit', 'After the Module 10 deadline, or not a Merit session')]))
     o.append('</div>')
 
     # 2. The Merit check
-    o.append('<div class="sec"><p class="sec-h">2. The Merit check</p><p class="mini">A session counts for Merit when it has all four. If you\'re not sure, ask the course coordinator.</p>')
+    o.append('<div class="sec"><p class="sec-h">2. The Merit check</p><p class="mini">A session counts for Merit when it has all four. Students choose which Merit submission it goes toward, as long as it\'s before the Module 10 deadline. If you\'re not sure a session counts, ask the course coordinator.</p>')
     o.append(checks([
         ('Chk_point', 'One learning point', 'A strategy, resource, skill, or question students can think about'),
         ('Chk_part', 'Students take part', 'Introductions, a question, a short discussion'),
@@ -87,7 +84,7 @@ def build():
         ('S_teams', 'Teams meeting created', 'All sections: in the FYE 100 Team. My section: through Microsoft Education in my course'),
         ('S_report', 'Attendance report on', 'Check the meeting options'),
         ('S_calendar', 'Sent to the Dean of Student Success', 'Open-to-all sessions only: date, time, link, and a one-line description'),
-        ('S_announce', 'Announced in Blackboard', 'Date, time, how to join, and which Merit activity it counts toward'),
+        ('S_announce', 'Announced in Blackboard', 'Date, time, how to join, and that it counts for Merit'),
         ('S_remind', 'Reminder sent the day before', ''),
         ('S_screenshot', 'Screenshot reminder planned', 'Tell students to take one during the session, for their Merit proof'),
         ('S_record', 'Recording decided', 'If you record, say so at the start. Hold it in a Teams site if students need it later')]))
