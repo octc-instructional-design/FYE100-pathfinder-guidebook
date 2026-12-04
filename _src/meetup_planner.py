@@ -7,12 +7,20 @@ Uses the same method and styles as star_forms.py: answer zones print with backgr
 import html as H
 from star_forms import CSS, OUT, zone, print_pdf, add_fields
 
+ESSENTIAL = {1: 'Communication', 2: 'Critical & Creative Thinking', 3: 'Quantitative Reasoning', 4: 'Interpersonal Relations',
+             5: 'Adaptability & Leadership', 6: 'Professionalism', 7: 'Civic Engagement', 8: 'Collaboration & Teamwork',
+             9: 'Knowledge Application', 10: 'Information Literacy'}
+
 E = lambda s: H.escape(s, quote=False)
 STEM = 'Virtual-Meet-up-Planner'
 TITLE = 'Virtual Meet-up Planner'
 
 EXTRA = """
-.sec { margin-top: 13pt; break-inside: avoid; }
+body { padding-top: 0; }
+.gold-rule { margin: 6pt 0 6pt; }
+h1 { margin-bottom: 2pt; }
+.q { margin: 8pt 0 3pt; }
+.sec { margin-top: 10pt; break-inside: avoid; }
 .sec-h { font-size: 12.5pt; font-weight: 700; color: #00467f; border-bottom: 1.2pt solid #e7a614; padding-bottom: 2pt; margin-bottom: 8pt; }
 .two { display: flex; gap: 20pt; }
 .two > div { flex: 1; }
@@ -23,6 +31,13 @@ EXTRA = """
 .mini { font-size: 9.8pt; font-style: italic; color: #333; margin: 2pt 0 4pt; }
 .step { display: grid; grid-template-columns: 96pt 1fr; gap: 10pt; margin-top: 6pt; break-inside: avoid; }
 .step .when { font-weight: 700; color: #00467f; font-size: 10.4pt; line-height: 1.3; }
+.checks.four { grid-template-columns: repeat(4, 1fr); gap: 5pt 10pt; }
+.checks.four .opt span.t { font-size: 9.6pt; line-height: 1.25; }
+.checks.five { grid-template-columns: repeat(5, 1fr); gap: 5pt 10pt; }
+.checks.five .opt span.t { font-size: 9.6pt; line-height: 1.25; }
+.obj { display: grid; grid-template-columns: 112pt 1fr; gap: 10pt; align-items: end; margin-top: 4pt; }
+.obj .k { font-weight: 700; font-size: 10.4pt; color: #00467f; line-height: 1.2; padding-bottom: 4pt; }
+.obj .k i { display: block; font-weight: 400; font-style: italic; color: #333; font-size: 9pt; }
 .step .when i { display: block; font-weight: 400; color: #333; font-size: 9.4pt; }
 """
 
@@ -34,8 +49,8 @@ def build():
         fields.append((name, tip, kind))
         return zone(lines)
 
-    def checks(items):
-        h = '<div class="checks">'
+    def checks(items, cls=''):
+        h = f'<div class="checks {cls}">'
         for name, label, desc in items:
             fields.append((name, label, 'check'))
             d = f'<span class="d">{E(desc)}</span>' if desc else ''
@@ -52,25 +67,31 @@ def build():
     o.append(f'<div><span class="lab">Date and time</span>{field("When", "Date and time", "text")}</div>')
     o.append(f'<div><span class="lab">Host</span>{field("Host", "Host", "text")}</div></div>')
     o.append('<p class="q">Who it\'s for</p>' + checks([
-        ('For_all', 'All FYE 100 students', 'Hosted in the FYE 100 Team'),
-        ('For_section', 'My section', 'Through Microsoft Education in my course')]) + '</div>')
+        ('For_all', 'All FYE 100 students (in the FYE 100 Team)', ''),
+        ('For_section', 'My section (through Microsoft Education)', '')]) + '</div>')
 
-    # Learning point and plan
-    o.append('<div class="sec"><p class="sec-h">The plan</p>'
-             '<p class="mini">To count for Merit, a session needs one learning point, students taking part, about 30 minutes, and something to reflect on.</p>'
-             f'<p class="q" style="margin-top:4pt">My learning point</p>{field("Point", "My learning point", "multi", 2)}'
-             '<p class="q">How the 30 minutes will go</p><p class="mini" style="margin-top:0">Welcome (5) · Topic (15) · Questions (10)</p>'
-             f'{field("Plan", "How the 30 minutes will go", "multi", 3)}</div>')
+    # Learning objectives
+    o.append('<div class="sec"><p class="sec-h">Learning objectives</p>'
+             '<p class="mini" style="margin-bottom:0">To count for Merit: a learning point, students taking part, about 30 minutes, and something to reflect on.</p>')
+    for name, k, hint in [("Learn", "What they'll learn", "Students will learn..."), ("Do", "What they'll do", "Students will..."),
+                          ("Matters", "Why it matters", "This matters because...")]:
+        o.append(f'<div class="obj"><p class="k">{E(k)}<i>{E(hint)}</i></p>{field(name, k, "text")}</div>')
+    o.append('<p class="q">10 Essential Skills <span class="mini" style="font-weight:400">Check the one or two this session builds.</span></p>')
+    o.append(checks([(f'ES{n}', f'{n} {H.unescape(t)}', '') for n, t in ESSENTIAL.items()], 'five'))
+    o.append('<p class="q">AI literacy, if relevant</p>')
+    o.append(checks([(f'BE_{b}', f'Be {b}', '') for b in ('Safe', 'Honest', 'Critical', 'Responsible', 'Reflective')], 'five'))
+    o.append('<p class="q">How the 30 minutes will go <span class="mini" style="font-weight:400">Welcome (5) · Topic (15) · Questions (10)</span></p>'
+             f'{field("Plan", "How the 30 minutes will go", "multi", 2)}</div>')
 
     # Set-up
-    o.append('<div class="sec"><p class="sec-h">Set-up</p>' + checks([
-        ('S_teams', 'Teams meeting set up', 'Attendance report on'),
-        ('S_calendar', 'Posted to the cross-course calendar', 'All-sections sessions only'),
-        ('S_announce', 'Announced in Blackboard', 'Date, time, and how to join'),
-        ('S_screenshot', 'Screenshot reminder', 'Students take one during the session for Merit proof')]) + '</div>')
+    o.append('<div class="sec"><p class="sec-h">Set-up and afterward</p>' + checks([
+        ('S_teams', 'Teams meeting, attendance report on', ''),
+        ('S_calendar', 'On the cross-course calendar (all sections)', ''),
+        ('S_announce', 'Announced in Blackboard', ''),
+        ('S_screenshot', 'Students reminded to screenshot', '')], 'four'))
 
     # Afterward
-    o.append('<div class="sec"><p class="sec-h">Afterward</p><div class="two">'
+    o.append('<div class="two" style="margin-top:8pt">'
              f'<div style="flex:0 0 120pt"><span class="lab">Attended</span>{field("Count", "How many students attended", "text")}</div>'
              f'<div><span class="lab">Next time I\'d</span>{field("Notes", "What I would change next time", "text")}</div></div></div>')
     o.append('</body></html>')
