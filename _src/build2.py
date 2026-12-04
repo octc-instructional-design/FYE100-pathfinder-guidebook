@@ -1073,8 +1073,8 @@ GUIDES = [
        for n, t in TEACH_MODS] + [
    ('printables.html','9','Printables Library',"Every printable for class, by module, plus other course documents.",None,
      [('modules','By module'),('capstone','STAR(T) fillable forms'),('other','Other course documents'),('using','Using the printables')]),
-   ('course-notes.html','Notes','Course Notes',"What's open, what's decided, and ideas for next semester.",None,
-     [('open','Open items'),('decisions','Decisions'),('ideas','Ideas for next semester')]),
+   ('course-notes.html','Notes','Course Notes',"Each-term upkeep, open items, and what's in effect.",None,
+     [('each-term','Each term'),('open','Open items'),('decisions','In effect'),('ideas','Ideas')]),
    ('results-in-action.html','Notes','Results in Action',"What each Inventory showed, and what changed in the course because of it.",6,
      [('fa26','Fall 2026 Inventory')]),
   ], admin_from='course-notes.html'),

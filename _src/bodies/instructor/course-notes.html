@@ -1,7 +1,7 @@
     <div class="row">
       <div class="main">
-        <p class="lede">A running list of what's open, what's been decided, and ideas worth keeping for the next semester.</p>
-        <p>This page is for the course coordinator. Like the rest of the guide, it's public, so keep student information, grades, and anything confidential out of it.</p>
+        <p class="lede">Each-term upkeep, open items, and what's in effect for FYE 100.</p>
+        <p>For the course coordinator and reviewer; instructors are welcome to read it. It's public, so keep student information and anything confidential out of it.</p>
       </div>
       <aside class="note-col" aria-label="Margin notes">
         <div class="note note-see">
@@ -11,6 +11,30 @@
       </aside>
     </div>
 
+    <span class="rest" aria-hidden="true"></span>
+
+    <section id="each-term" aria-labelledby="each-term-h">
+      <div class="row">
+        <div class="main">
+          <div class="h2wrap"><h2 id="each-term-h">Each term</h2></div>
+        </div>
+      </div>
+      <div class="row wide gap-sm">
+        <div class="main">
+          <div class="table-scroll" role="region" aria-label="Each-term tasks" tabindex="0">
+            <table class="map-table">
+              <caption class="sr-only">Each-term tasks</caption>
+              <thead><tr><th scope="col">Task</th><th scope="col">When</th><th scope="col">How</th></tr></thead>
+              <tbody>
+              <tr><td>Term dates</td><td>Before the term starts</td><td>Update <code>_src/schedule.json</code> (start date and the module before break) and rebuild. This moves the "On deck this week" highlight. Update the course calendars and Trailhead dates in the Trailhead kit.</td></tr>
+              <tr><td>Semester form links</td><td>Before the term starts</td><td>Update the Skills Snapshot (start and end) and Appreciative Advising Inventory forms, then rebuild the Module 1, 5, and 12 decks.</td></tr>
+              <tr><td>Offline PDF and EPUB</td><td>After content changes</td><td>Run <code>_src/export.py</code>, copy the EPUB to <code>downloads</code>, and print the PDF with <code>_src/print_pdf.js</code>.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
     <span class="rest" aria-hidden="true"></span>
 
     <section id="open" aria-labelledby="open-h">
@@ -23,12 +47,10 @@
         <div class="main">
           <div class="table-scroll" role="region" aria-label="Open items" tabindex="0">
             <table class="map-table">
-              <caption class="sr-only">Open items, their status, and notes</caption>
+              <caption class="sr-only">Open items</caption>
               <thead><tr><th scope="col">Item</th><th scope="col">Status</th><th scope="col">Notes</th></tr></thead>
               <tbody>
-              <tr><td>Offline PDF and EPUB</td><td>Each update</td><td>Both are live on the home page. After content changes, run <code>_src/export.py</code>, copy the EPUB to <code>downloads</code>, and print the PDF with <code>_src/print_pdf.js</code>.</td></tr>
-              <tr><td>Semester links on the slides</td><td>Each semester</td><td>Update the Skills Snapshot (start and end) and Appreciative Advising Inventory forms, then rebuild the Module 1, 5, and 12 decks.</td></tr>
-              <tr><td>Submission wording</td><td>Decided</td><td>The book names each one in full: "Merit Activity #1 submission portal," "My STAR(T) Story submission portal."</td></tr>
+              <tr><td>Virtual meet-ups</td><td>To discuss</td><td>See Ideas. Replaces the current suggested Teams meet-ups once decided.</td></tr>
               <tr><td>Merit Activity #1 and #2 Blackboard text</td><td>To check</td><td>Redraft only if needed.</td></tr>
               <tr><td>AI Chat directions, Modules 8 and 9</td><td>To check</td><td>Redraft only if needed.</td></tr>
               </tbody>
@@ -37,35 +59,46 @@
         </div>
       </div>
     </section>
-
     <span class="rest" aria-hidden="true"></span>
 
     <section id="decisions" aria-labelledby="decisions-h">
       <div class="row">
         <div class="main">
-          <div class="h2wrap"><h2 id="decisions-h">Decisions</h2></div>
+          <div class="h2wrap"><h2 id="decisions-h">In effect</h2></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="main">
           <ul class="dots">
-            <li><strong>October 2026.</strong> Instructor slides live on the Teaching pages, not in Blackboard, so they can be updated in one place. Public slides carry no points.</li>
-            <li><strong>October 2026.</strong> Slides put a QR code on every outside assessment or sign-up: Merit, Career Coach, Values Card Sort, HIGH5, Handshake, and this semester's Skills Snapshot and Inventory forms.</li>
-            <li><strong>October 2026.</strong> Module 6 Trailhead: the Academic Planner line offers both the online tool and the fillable PDF in the module.</li>
-            <li><strong>October 2026.</strong> Module 7 Trailhead: Merit #2 links to the Merit Guide.</li>
-            <li><strong>October 2026.</strong> Online sections get a suggested Teams meet-up in Modules 4, 7, and 10, when Merit is due.</li>
-            <li><strong>October 2026.</strong> Teaching the Modules is complete: slides and teaching pages for all 12 modules, plus the STAR(T) Stories overview deck.</li>
-            <li><strong>November 2026.</strong> The capstone is three STAR(T) Stories: Professionalism and Knowledge Application are assigned, and the third is the student's choice. Adaptability &amp; Leadership moved to the choice list. Each story is 5 points, 1 for each STAR(T) step completed. The Syllabus Acknowledgement quiz is now 1 point, so the course still totals 100.</li>
+            <li><strong>Grading.</strong> The Grading and Reaching Out pages are reviewed and official (December 2026).</li>
+            <li><strong>Attempts.</strong> Mile Markers and AI Chats allow two attempts. The higher score counts.</li>
+            <li><strong>Last deadline.</strong> Module 12 and the STAR(T) Stories are due Monday, the last day for any work. Final grades are due 48 hours later.</li>
+            <li><strong>Capstone.</strong> Three STAR(T) Stories: Professionalism and Knowledge Application are assigned, and the third is the student's choice. Each story is 5 points, 1 for each STAR(T) step. The Syllabus Acknowledgement quiz is 1 point, so the course totals 100.</li>
+            <li><strong>Mile Marker wording.</strong> Items are labeled "Prompt 1, Prompt 2…" in Blackboard and the book.</li>
+            <li><strong>Skills Snapshot.</strong> The reflection questions are part of the survey form. The Blackboard task is a True/False acknowledgment.</li>
+            <li><strong>Extra credit.</strong> Always added to Mile Marker #1, with a dated note in the feedback.</li>
+            <li><strong>Slides.</strong> Instructor slides live on the Teaching pages, not in Blackboard, so they update in one place. Each slide deck puts a QR code on every outside assessment or sign-up.</li>
+            <li><strong>Meet-ups.</strong> Online sections have a suggested Teams meet-up in Modules 4, 7, and 10, when Merit is due.</li>
           </ul>
         </div>
       </div>
     </section>
-
     <span class="rest" aria-hidden="true"></span>
 
     <section id="ideas" aria-labelledby="ideas-h">
       <div class="row">
         <div class="main">
-          <div class="h2wrap"><h2 id="ideas-h">Ideas for next semester</h2></div>
+          <div class="h2wrap"><h2 id="ideas-h">Ideas</h2></div>
+        </div>
+      </div>
+      <div class="row">
+        <div class="main">
+          <p><strong>Instructor-hosted virtual meet-ups.</strong> Two possible models, or both:</p>
           <ul class="dots">
-            <li>Add ideas here as they come up.</li>
+            <li><strong>Shared.</strong> FYE instructors take turns hosting meet-ups open to every FYE 100 student, spread across the term, likely in the weeks Merit is due. These could go on the cross-course virtual session calendar so one link works in every shell.</li>
+            <li><strong>Section-specific.</strong> Each instructor hosts their own, like the current suggested Teams meet-ups.</li>
           </ul>
+          <p>To decide: who hosts and how often, whether sessions are recorded, and whether attending counts toward anything, such as a Merit activity.</p>
         </div>
       </div>
     </section>
