@@ -38,6 +38,7 @@ h1 { margin-bottom: 2pt; }
 .checks { display: grid; gap: 9pt 16pt; margin: 2pt 0 0; }
 .checks.two { grid-template-columns: 1fr 1fr; }
 .checks.five { grid-template-columns: repeat(5, 1fr); }
+.checks.sk .opt .t { font-size: 9.8pt; }
 .opt { display: grid; grid-template-columns: 15pt 1fr; gap: 3pt; align-items: start; }
 .opt .t { font-size: 10.2pt; line-height: 1.3; }
 .ck { display: inline-block; width: 10pt; height: 10pt; margin-top: 2pt; background: #fcfcfc; outline: 1pt solid #7a8794; outline-offset: -1pt; }
@@ -93,7 +94,7 @@ def build():
 
     o.append('<div class="sec"><p class="sec-h">Skills this session builds</p><div class="panel">'
              '<p class="subq">10 Essential Skills <span>Check the one or two that fit best.</span></p>'
-             + checks([(f'ES{n}', t) for n, t in ESSENTIAL.items()], 'five')
+             + checks([(f'ES{n}', f'{n}\u00a0{t}') for n, t in ESSENTIAL.items()], 'five sk')
              + '<p class="subq">AI literacy <span>If it\'s part of the session.</span></p>'
              + checks([(f'BE_{b}', f'Be {b}') for b in BE], 'five') + '</div></div>')
 
