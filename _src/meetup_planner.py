@@ -1,102 +1,124 @@
 """Virtual Meet-up Planner: a fillable, printable planning sheet for instructors who host a meet-up.
+One sheet, front and back: plan on the front, run and reflect on the back.
 
 usage: python3 _src/meetup_planner.py      (writes downloads/printables/Virtual-Meet-up-Planner.pdf)
-Uses the same method and styles as star_forms.py: answer zones print with background #fefefe
-(#fcfcfc for checkboxes), and form fields are laid over them in reading order after printing.
+Same method as star_forms.py: answer zones print with background #fefefe (#fcfcfc for checkboxes),
+and form fields are laid over them in reading order after printing. Answer zones here are soft boxes
+on a tinted panel, with no ruled lines.
 """
-import html as H
-from star_forms import CSS, OUT, zone, print_pdf, add_fields
+import html as H, os
+from star_forms import CSS, OUT, print_pdf
+
+ESSENTIAL = {1: 'Communication', 2: 'Critical & Creative Thinking', 3: 'Quantitative Reasoning', 4: 'Interpersonal Relations',
+             5: 'Adaptability & Leadership', 6: 'Professionalism', 7: 'Civic Engagement', 8: 'Collaboration & Teamwork',
+             9: 'Knowledge Application', 10: 'Information Literacy'}
+BE = ('Safe', 'Honest', 'Critical', 'Responsible', 'Reflective')
 
 E = lambda s: H.escape(s, quote=False)
 STEM = 'Virtual-Meet-up-Planner'
 TITLE = 'Virtual Meet-up Planner'
+LINE = 18  # points per line of writing space
 
 EXTRA = """
+body { padding-top: 0; }
+h1 { margin-bottom: 2pt; }
+.gold-rule { margin: 8pt 0 10pt; }
 .sec { margin-top: 13pt; break-inside: avoid; }
-.sec-h { font-size: 12.5pt; font-weight: 700; color: #00467f; border-bottom: 1.2pt solid #e7a614; padding-bottom: 2pt; margin-bottom: 8pt; }
-.two { display: flex; gap: 20pt; }
-.two > div { flex: 1; }
-.checks { display: grid; grid-template-columns: 1fr 1fr; gap: 6pt 20pt; margin: 4pt 0 2pt; }
-.checks.one { grid-template-columns: 1fr; }
-.checks .opt span.t { font-size: 10.6pt; }
-.checks .opt span.d { font-size: 9.6pt; color: #333; display: block; }
-.mini { font-size: 9.8pt; font-style: italic; color: #333; margin: 2pt 0 4pt; }
-.step { display: grid; grid-template-columns: 96pt 1fr; gap: 10pt; margin-top: 6pt; break-inside: avoid; }
-.step .when { font-weight: 700; color: #00467f; font-size: 10.4pt; line-height: 1.3; }
-.step .when i { display: block; font-weight: 400; color: #333; font-size: 9.4pt; }
+.sec:first-of-type { margin-top: 0; }
+.sec-h { font-size: 13pt; font-weight: 700; color: #00467f; margin-bottom: 8pt; }
+.panel { background: #e9eff5; border-radius: 6pt; padding: 10pt 12pt; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+.fzone { background: #fefefe; }
+.row3 { display: flex; gap: 14pt; }
+.row3 > div { flex: 1; }
+.row3 > div.wide { flex: 2; }
+.lab { margin-bottom: 4pt; }
+.k { font-weight: 700; color: #00467f; font-size: 11pt; }
+.hint { font-style: italic; color: #444; font-size: 9.8pt; margin: 0 0 5pt; }
+.mini { font-size: 9.8pt; color: #333; margin: -4pt 0 8pt; }
+.checks { display: grid; gap: 9pt 16pt; margin: 2pt 0 0; }
+.checks.two { grid-template-columns: 1fr 1fr; }
+.checks.five { grid-template-columns: repeat(5, 1fr); }
+.checks.sk .opt .t { font-size: 9.8pt; }
+.opt { display: grid; grid-template-columns: 15pt 1fr; gap: 3pt; align-items: start; }
+.opt .t { font-size: 10.2pt; line-height: 1.3; }
+.ck { display: inline-block; width: 10pt; height: 10pt; margin-top: 2pt; background: #fcfcfc; outline: 1pt solid #7a8794; outline-offset: -1pt; }
+.obj { display: grid; grid-template-columns: 112pt 1fr; gap: 10pt; }
+.obj + .obj { margin-top: 10pt; }
+.opt .t.sm { font-size: 9.4pt; }
+.subq { font-weight: 700; font-size: 11pt; margin: 14pt 0 6pt; }
+.subq:first-child { margin-top: 0; }
+.subq span { font-weight: 400; font-style: italic; color: #444; font-size: 9.8pt; }
+.step { display: grid; grid-template-columns: 100pt 1fr; gap: 12pt; }
+.step + .step { margin-top: 12pt; }
+.step .when { font-weight: 700; color: #00467f; font-size: 11pt; line-height: 1.3; }
+.step .when i { display: block; font-weight: 400; font-style: italic; color: #444; font-size: 9.6pt; }
+.back { break-before: page; }
 """
 
 
 def build():
     o, fields = [], []
 
-    def field(name, tip, kind, lines=1):
-        fields.append((name, tip, kind))
-        return zone(lines)
+    def box(name, tip, lines):
+        fields.append((name, tip, 'multi' if lines > 1 else 'text'))
+        return f'<div class="fzone" style="height:{lines * LINE + 8}pt"></div>'
 
-    def checks(items, one=False):
-        h = f'<div class="checks{" one" if one else ""}">'
-        for name, label, desc in items:
+    def checks(items, cls):
+        h = f'<div class="checks {cls}">'
+        for name, label in items:
             fields.append((name, label, 'check'))
-            d = f'<span class="d">{E(desc)}</span>' if desc else ''
-            h += f'<div class="opt"><span class="ck"></span><span><span class="t">{E(label)}</span>{d}</span></div>'
+            h += f'<div class="opt"><span class="ck"></span><span class="t">{E(label)}</span></div>'
         return h + '</div>'
 
     o.append(f'<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><title>{TITLE}</title><style>{CSS}{EXTRA}</style></head><body>')
     o.append('<p class="kicker">Instructor planning sheet</p>'
-             f'<h1>{TITLE}</h1><p class="sub-title">Plan one session, set it up, and keep a record of how it went.</p><hr class="gold-rule">')
-    o.append('<div class="intro"><p>Use one sheet for each session. Type in the boxes and save a copy, or print it and fill it in by hand. '
-             'The full guidance is in the Instructor Guide, Part 4: Hosting Virtual Meet-ups.</p></div>')
+             f'<h1>{TITLE}</h1><p class="sub-title">Plan on the front. Run it and reflect on the back. Guidance: Instructor Guide, Part 4.</p><hr class="gold-rule">')
 
-    # 1. The basics
-    fields.append(('Title', 'Session title', 'text'))
-    o.append('<div class="sec"><p class="sec-h">1. The basics</p>'
-             f'<span class="lab">Session title</span>{zone(1)}<div class="two" style="margin-top:8pt">')
-    o.append(f'<div><span class="lab">Date and time</span>{field("When", "Date and time", "text")}</div>')
-    o.append(f'<div><span class="lab">Host</span>{field("Host", "Host", "text")}</div></div>')
-    o.append('<p class="q">Who it\'s for</p>' + checks([
-        ('For_all', 'Open to all FYE 100 students', 'Hosted in the FYE 100 Team and posted on the cross-course calendar'),
-        ('For_section', 'My section only', 'Set up through Microsoft Education in my course')]))
-    o.append('</div>')
+    # FRONT: the session and what students will get out of it
+    o.append('<div class="sec"><p class="sec-h">The session</p><div class="panel"><div class="row3">')
+    o.append(f'<div class="wide"><p class="lab">Title</p>{box("Title", "Session title", 1)}</div>')
+    o.append(f'<div><p class="lab">Date and time</p>{box("When", "Date and time", 1)}</div>')
+    o.append(f'<div><p class="lab">Host</p>{box("Host", "Host", 1)}</div></div>')
+    o.append('<p class="subq">Who it\'s for</p>' + checks([
+        ('For_all', 'All FYE 100 students (FYE 100 Team)'),
+        ('For_section', 'My section (through Microsoft Education)')], 'two') + '</div></div>')
 
-    # 2. The Merit check
-    o.append('<div class="sec"><p class="sec-h">2. The Merit check</p><p class="mini">A session counts for Merit when it has all four. Students choose which Merit submission it goes toward, as long as it\'s before the Module 10 deadline. If you\'re not sure a session counts, ask the course coordinator.</p>')
-    o.append(checks([
-        ('Chk_point', 'One learning point', 'A strategy, resource, skill, or question students can think about'),
-        ('Chk_part', 'Students take part', 'Introductions, a question, a short discussion'),
-        ('Chk_time', 'About 30 minutes', 'Time for the learning point and some conversation'),
-        ('Chk_reflect', 'Something to reflect on', 'Students can answer the Merit reflection prompts')]))
-    o.append(f'<p class="q">My learning point, in one sentence</p>{field("Point", "My learning point, in one sentence", "multi", 2)}</div>')
+    o.append('<div class="sec"><p class="sec-h">Learning objectives</p>'
+             '<p class="mini">To count for Merit, a session needs a learning point, students taking part, about 30 minutes, and something to reflect on.</p>'
+             '<div class="panel">')
+    for name, k, hint in [('Learn', "What they'll learn", 'Students will learn...'),
+                          ('Do', "What they'll do", 'Students will...'),
+                          ('Matters', 'Why it matters', 'This matters because...')]:
+        o.append(f'<div class="obj"><div><p class="k">{E(k)}</p><p class="hint">{E(hint)}</p></div>{box(name, k, 2)}</div>')
+    o.append('</div></div>')
 
-    # 3. The 30-minute plan
-    o.append('<div class="sec"><p class="sec-h">3. The 30-minute plan</p>')
-    for name, when, mins, prompt, lines in [
-        ('Welcome', 'Welcome', 'about 5 minutes', 'The introduction question I\'ll ask', 1),
-        ('Topic', 'One topic', 'about 15 minutes', 'How I\'ll teach the learning point, and what students will do', 2),
-        ('Questions', 'Open questions', 'about 10 minutes', 'A question to start the conversation if no one jumps in', 1)]:
-        fields.append((name, f'{when}: {prompt}', 'multi' if lines > 1 else 'text'))
-        o.append(f'<div class="step"><p class="when">{when}<i>{mins}</i></p><div><p class="mini" style="margin-top:0">{E(prompt)}</p>{zone(lines)}</div></div>')
-    o.append('</div>')
+    o.append('<div class="sec"><p class="sec-h">Skills this session builds</p><div class="panel">'
+             '<p class="subq">10 Essential Skills <span>Check the one or two that fit best.</span></p>'
+             + checks([(f'ES{n}', f'{n}\u00a0{t}') for n, t in ESSENTIAL.items()], 'five sk')
+             + '<p class="subq">AI literacy <span>If it\'s part of the session.</span></p>'
+             + checks([(f'BE_{b}', f'Be {b}') for b in BE], 'five') + '</div></div>')
 
-    # 4. Set-up reminders
-    o.append('<div class="sec"><p class="sec-h">4. Set-up reminders</p><p class="q" style="margin-top:0">Before the session</p>')
-    o.append(checks([
-        ('S_teams', 'Teams meeting created', 'All sections: in the FYE 100 Team. My section: through Microsoft Education in my course'),
-        ('S_report', 'Attendance report on', 'Check the meeting options'),
-        ('S_calendar', 'Sent to the Dean of Student Success', 'Open-to-all sessions only: date, time, link, and a one-line description'),
-        ('S_announce', 'Announced in Blackboard', 'Date, time, how to join, and that it counts for Merit'),
-        ('S_remind', 'Reminder posted (optional)', 'A Blackboard announcement the day before. There\'s no sign-up list to send it to'),
-        ('S_screenshot', 'Screenshot reminder planned', 'Tell students to take one during the session, for their Merit proof'),
-        ('S_record', 'Recording decided', 'If you record, say so at the start. Hold it in a Teams site if students need it later')]))
-    o.append('<p class="q">After the session</p>' + checks([
-        ('A_report', 'Attendance report saved', 'Teams keeps it with the meeting'),
-        ('A_followup', 'Follow-up posted', 'A thank-you, and a reminder to submit the Merit reflection')]))
-    o.append('</div>')
+    # BACK: the plan, set-up, notes, and how it went
+    o.append('<div class="back"><div class="sec"><p class="sec-h">The 30-minute plan</p><div class="panel">')
+    for name, when, mins, hint, lines in [
+        ('Welcome', 'Welcome', 'about 5 minutes', 'The introduction question I\'ll ask', 2),
+        ('Topic', 'One topic', 'about 15 minutes', 'How I\'ll teach it, and what students will do', 4),
+        ('Questions', 'Open questions', 'about 10 minutes', 'A question to start the conversation', 2)]:
+        o.append(f'<div class="step"><p class="when">{when}<i>{mins}</i></p><div><p class="hint">{E(hint)}</p>{box(name, f"{when}: {hint}", lines)}</div></div>')
+    o.append('</div></div>')
 
-    # 5. How it went
-    o.append('<div class="sec"><p class="sec-h">5. How it went</p>'
-             f'<span class="lab">How many students attended</span>{field("Count", "How many students attended", "text")}'
-             f'<p class="q">What worked, and what I\'d change next time</p>{field("Notes", "What worked, and what I would change next time", "multi", 2)}</div>')
+    o.append('<div class="sec"><p class="sec-h">Set-up</p><div class="panel">' + checks([
+        ('S_teams', 'Teams meeting set up, attendance report on'),
+        ('S_calendar', 'On the cross-course calendar (all sections)'),
+        ('S_announce', 'Announced in Blackboard'),
+        ('S_screenshot', 'Screenshot reminder for Merit proof')], 'two') + '</div></div>')
+
+    o.append(f'<div class="sec"><p class="sec-h">Notes</p><div class="panel">{box("Notes", "Notes", 5)}</div></div>')
+
+    o.append('<div class="sec"><p class="sec-h">How it went</p><div class="panel"><div class="row3">'
+             f'<div style="flex:0 0 90pt"><p class="lab">Attended</p>{box("Count", "How many students attended", 1)}</div>'
+             f'<div><p class="lab">What worked, and what I\'d change</p>{box("Change", "What worked, and what I would change", 3)}</div>'
+             '</div></div></div></div>')
     o.append('</body></html>')
 
     base = OUT / STEM
@@ -104,11 +126,40 @@ def build():
     return base, fields
 
 
+def add_fields(base, fields):
+    """Lay a form field over each answer zone, in reading order. No borders are drawn: the soft boxes are the fields."""
+    import pdfplumber, pymupdf as fitz
+    zones = []
+    with pdfplumber.open(str(base) + '.print.pdf') as pdf:
+        for i, pg in enumerate(pdf.pages):
+            for r in pg.rects:
+                c = r.get('non_stroking_color')
+                if c and len(c) == 3 and all(abs(v - 0.9961) < 0.002 for v in c) and r['height'] > 10:
+                    zones.append((i, round(r['top']), r['x0'], r['top'], r['x1'], r['bottom']))
+                elif c and len(c) == 3 and all(abs(v - 0.9882) < 0.002 for v in c) and 6 < r['height'] < 16:
+                    zones.append((i, round(r['top']), r['x0'], r['top'], r['x1'], r['bottom']))
+    zones.sort(key=lambda z: (z[0], z[1] // 4, z[2]))
+    assert len(zones) == len(fields), (len(zones), len(fields))
+    doc = fitz.open(str(base) + '.print.pdf')
+    for (pg, _, x0, t, x1, b), (name, tip, kind) in zip(zones, fields):
+        w = fitz.Widget(); w.field_name = name; w.field_label = tip; w.border_width = 0
+        if kind == 'check':
+            w.field_type = fitz.PDF_WIDGET_TYPE_CHECKBOX; w.field_value = False
+            w.rect = fitz.Rect(x0, t, x1, b)
+        else:
+            w.field_type = fitz.PDF_WIDGET_TYPE_TEXT; w.text_fontsize = 11
+            w.rect = fitz.Rect(x0 + 5, t + 3, x1 - 5, b - 3)
+            if kind == 'multi': w.field_flags = fitz.PDF_TX_FIELD_IS_MULTILINE
+        doc[pg].add_widget(w)
+    doc.set_metadata({'title': TITLE, 'author': 'Owensboro Community & Technical College',
+                      'subject': 'FYE 100 instructor planning sheet for virtual meet-ups'})
+    doc.save(str(base) + '.pdf', garbage=3, deflate=True)
+    os.remove(str(base) + '.print.pdf'); base.with_suffix('.html').unlink()
+    d = fitz.open(str(base) + '.pdf')
+    print(base.name + '.pdf', d.page_count, 'pages,', sum(len(list(p.widgets())) for p in d), 'fields')
+
+
 if __name__ == '__main__':
     base, fields = build()
     print_pdf(base)
-    add_fields(base, TITLE, fields)
-    import pymupdf as fitz, os
-    p = str(base) + '.pdf'; d = fitz.open(p)
-    d.set_metadata({'title': TITLE, 'author': 'Owensboro Community & Technical College', 'subject': 'FYE 100 instructor planning sheet for virtual meet-ups'})
-    d.save(p + '.tmp', garbage=3, deflate=True); d.close(); os.replace(p + '.tmp', p)
+    add_fields(base, fields)
