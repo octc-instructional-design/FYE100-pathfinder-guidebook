@@ -1,7 +1,7 @@
 """Printable, dated version of the Recommended 12-week checkpoint calendar (Reaching Out, Part 3).
 
 usage: python3 _src/checkpoint_calendar.py
-writes downloads/printables/Checkpoint-Calendar-<Term>.pdf, dated from _src/schedule.json
+writes downloads/printables/Checkpoint-Calendar.pdf (a stable name, so links always reach the current term), dated from _src/schedule.json
 (start = the Monday Module 1 opens, break_after = the module Spring Break follows).
 The web page keeps its undated, week-numbered version; this file only adds dates.
 Run it each term after updating schedule.json, and keep the checkpoints in step with reaching-out.html.
@@ -128,7 +128,7 @@ def build():
                  f'<span>Module {wk}</span></p><div><p class="goal">{e(goal)}</p><ul>{lis}</ul></div></div>')
     o.append('<p class="end">Blackboard performance alerts: 2 missed assignments, or 7 days since last login. '
              'Starfish: one flag at a time, written to the student. Exact due dates are on the course calendar in Blackboard.</p></body></html>')
-    base = OUT / f'Checkpoint-Calendar-{TERM.replace(" ", "-")}'
+    base = OUT / 'Checkpoint-Calendar'
     base.with_suffix('.html').write_text(''.join(o), encoding='utf-8')
     return base, title
 

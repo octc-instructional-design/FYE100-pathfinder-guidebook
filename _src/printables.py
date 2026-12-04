@@ -43,8 +43,8 @@ DOCS = [
  ('Practice-Source-Is-This-Legit-Article', 'Practice source for the Is This Legit? AI Chat',
   'the fictional research brief you evaluate in Module 4. It is not a real publication.',
   'a fictional research brief students evaluate in Module 4. It is not a real publication.', True),
- ('Checkpoint-Calendar-Spring-2027', 'Checkpoint Calendar: Spring 2027',
-  '', 'the recommended checkpoint calendar from Part 3, with this term\'s dates', False),
+ ('Checkpoint-Calendar', 'Checkpoint Calendar (current term)',
+  '', 'the recommended checkpoint calendar from Part 3, dated for the current term', False),
  ('Virtual-Meet-up-Planner', 'Virtual Meet-up Planner',
   '', 'a fillable sheet for planning, setting up, and logging a virtual meet-up (Part 4)', False),
 ]
