@@ -43,4 +43,6 @@ DOCS = [
  ('Practice-Source-Is-This-Legit-Article', 'Practice source for the Is This Legit? AI Chat',
   'the fictional research brief you evaluate in Module 4. It is not a real publication.',
   'a fictional research brief students evaluate in Module 4. It is not a real publication.', True),
+ ('Virtual-Meet-up-Planner', 'Virtual Meet-up Planner',
+  '', 'a fillable sheet for planning, setting up, and logging a virtual meet-up (Part 4)', False),
 ]
