@@ -85,7 +85,7 @@ def build():
         ('S_report', 'Attendance report on', 'Check the meeting options'),
         ('S_calendar', 'Sent to the Dean of Student Success', 'Open-to-all sessions only: date, time, link, and a one-line description'),
         ('S_announce', 'Announced in Blackboard', 'Date, time, how to join, and that it counts for Merit'),
-        ('S_remind', 'Reminder sent the day before', ''),
+        ('S_remind', 'Reminder posted (optional)', 'A Blackboard announcement the day before. There\'s no sign-up list to send it to'),
         ('S_screenshot', 'Screenshot reminder planned', 'Tell students to take one during the session, for their Merit proof'),
         ('S_record', 'Recording decided', 'If you record, say so at the start. Hold it in a Teams site if students need it later')]))
     o.append('<p class="q">After the session</p>' + checks([
