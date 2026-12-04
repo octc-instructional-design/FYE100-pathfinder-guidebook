@@ -218,7 +218,7 @@
               <caption class="sr-only">Each-term tasks</caption>
               <thead><tr><th scope="col">Task</th><th scope="col">When</th><th scope="col">How</th></tr></thead>
               <tbody>
-              <tr><td>Term dates</td><td>Before the term starts</td><td>Update <code>_src/schedule.json</code> (start date and the module before break) and rebuild. This moves the "On deck this week" highlight. Update the course calendars and Trailhead dates in the Trailhead kit.</td></tr>
+              <tr><td>Term dates</td><td>Before the term starts</td><td>Update <code>_src/schedule.json</code> (start date and the module before break) and rebuild. This moves the "On deck this week" highlight. Then run <code>_src/checkpoint_calendar.py</code> to re-date the printable Checkpoint Calendar. Update the course calendars and Trailhead dates in the Trailhead kit.</td></tr>
               <tr><td>Semester form links</td><td>Before the term starts</td><td>Update the Skills Snapshot (start and end) and Appreciative Advising Inventory forms, then rebuild the Module 1, 5, and 12 decks.</td></tr>
               <tr><td>Offline PDF and EPUB</td><td>After content changes</td><td>Run <code>_src/export.py</code>, copy the EPUB to <code>downloads</code>, and print the PDF with <code>_src/print_pdf.js</code>.</td></tr>
               </tbody>
