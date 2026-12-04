@@ -55,8 +55,8 @@ def build():
     o.append(f'<div><span class="lab">Date and time</span>{field("When", "Date and time", "text")}</div>')
     o.append(f'<div><span class="lab">Host</span>{field("Host", "Host", "text")}</div></div>')
     o.append('<p class="q">Who it\'s for</p>' + checks([
-        ('For_all', 'Open to all FYE 100 students', 'Goes on the cross-course virtual session calendar'),
-        ('For_section', 'My section only', 'Scheduled in my course')]))
+        ('For_all', 'Open to all FYE 100 students', 'Hosted in the FYE 100 Team and posted on the cross-course calendar'),
+        ('For_section', 'My section only', 'Set up through Microsoft Education in my course')]))
     o.append('<p class="q">Counts toward</p>' + checks([
         ('Merit1', 'Merit #1', 'Due with Module 4'), ('Merit2', 'Merit #2', 'Due with Module 7'),
         ('Merit3', 'Merit #3', 'Due with Module 10'), ('NoMerit', 'Not for Merit', 'After the Module 10 deadline, or not a Merit session')]))
@@ -75,7 +75,7 @@ def build():
     o.append('<div class="sec"><p class="sec-h">3. The 30-minute plan</p>')
     for name, when, mins, prompt, lines in [
         ('Welcome', 'Welcome', 'about 5 minutes', 'The introduction question I\'ll ask', 1),
-        ('Topic', 'One topic', 'about 15 minutes', 'How I\'ll teach the learning point, and what students will do', 3),
+        ('Topic', 'One topic', 'about 15 minutes', 'How I\'ll teach the learning point, and what students will do', 2),
         ('Questions', 'Open questions', 'about 10 minutes', 'A question to start the conversation if no one jumps in', 1)]:
         fields.append((name, f'{when}: {prompt}', 'multi' if lines > 1 else 'text'))
         o.append(f'<div class="step"><p class="when">{when}<i>{mins}</i></p><div><p class="mini" style="margin-top:0">{E(prompt)}</p>{zone(lines)}</div></div>')
@@ -84,12 +84,13 @@ def build():
     # 4. Set-up reminders
     o.append('<div class="sec"><p class="sec-h">4. Set-up reminders</p><p class="q" style="margin-top:0">Before the session</p>')
     o.append(checks([
-        ('S_teams', 'Teams meeting created', 'Check that the attendance report is on in the meeting options'),
+        ('S_teams', 'Teams meeting created', 'All sections: in the FYE 100 Team. My section: through Microsoft Education in my course'),
+        ('S_report', 'Attendance report on', 'Check the meeting options'),
         ('S_calendar', 'Sent to the Dean of Student Success', 'Open-to-all sessions only: date, time, link, and a one-line description'),
         ('S_announce', 'Announced in Blackboard', 'Date, time, how to join, and which Merit activity it counts toward'),
         ('S_remind', 'Reminder sent the day before', ''),
         ('S_screenshot', 'Screenshot reminder planned', 'Tell students to take one during the session, for their Merit proof'),
-        ('S_record', 'Recording decided', 'If you record, say so at the start')]))
+        ('S_record', 'Recording decided', 'If you record, say so at the start. Hold it in a Teams site if students need it later')]))
     o.append('<p class="q">After the session</p>' + checks([
         ('A_report', 'Attendance report saved', 'Teams keeps it with the meeting'),
         ('A_followup', 'Follow-up posted', 'A thank-you, and a reminder to submit the Merit reflection')]))
@@ -98,7 +99,7 @@ def build():
     # 5. How it went
     o.append('<div class="sec"><p class="sec-h">5. How it went</p>'
              f'<span class="lab">How many students attended</span>{field("Count", "How many students attended", "text")}'
-             f'<p class="q">What worked, and what I\'d change next time</p>{field("Notes", "What worked, and what I would change next time", "multi", 3)}</div>')
+             f'<p class="q">What worked, and what I\'d change next time</p>{field("Notes", "What worked, and what I would change next time", "multi", 2)}</div>')
     o.append('</body></html>')
 
     base = OUT / STEM
